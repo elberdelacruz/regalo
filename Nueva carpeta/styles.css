@@ -1,0 +1,449 @@
+:root {
+  color-scheme: light;
+  --ink: #553d39;
+  --muted: #8c7169;
+  --paper: #fffdf9;
+  --rose: #bd7772;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 16px 40px;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, #fff, transparent 27rem),
+    linear-gradient(145deg, #fff7f1, #f1e2d9);
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.page {
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+
+.eyebrow,
+.dialog-eyebrow {
+  color: #a77b6e;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hero {
+  padding: 28px 12px 20px;
+  text-align: center;
+}
+
+.hero-heart {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 22px;
+  color: #c97979;
+  background: #f5e2d8;
+  font-size: 2rem;
+  transform: rotate(-5deg);
+  animation: float 3s ease-in-out infinite;
+}
+
+h1,
+h2,
+.card-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2.5rem, 10vw, 3.3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+}
+
+.menu-hint {
+  margin: 4px 0 14px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.menu {
+  display: grid;
+  gap: 11px;
+}
+
+.menu-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #0000000a;
+  border-radius: 20px;
+  background: var(--card-color);
+  box-shadow: 0 5px 16px #5239300b;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 180ms, box-shadow 180ms;
+  animation: rise 420ms both;
+}
+
+.menu-card:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.menu-card:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #52393020;
+}
+
+.menu-card:active {
+  transform: scale(0.99);
+}
+
+.letter-card {
+  --card-color: #f8e6dc;
+  --accent: #b97970;
+}
+
+.scratch-card-link {
+  --card-color: #f5ebcf;
+  --accent: #b99e58;
+}
+
+.poem-card-link {
+  --card-color: #f4e5e8;
+  --accent: #b97989;
+}
+
+.card-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 15px;
+  background: #ffffffaa;
+  font-size: 1.35rem;
+  transition: transform 200ms;
+}
+
+.menu-card:hover .card-icon {
+  transform: rotate(-7deg) scale(1.08);
+}
+
+.card-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title,
+.card-description {
+  display: block;
+}
+
+.card-title {
+  margin-bottom: 3px;
+  font-size: 1.1rem;
+}
+
+.card-description {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.card-arrow {
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+
+footer {
+  padding: 25px 8px 0;
+  color: #a88e82;
+  font-size: 0.77rem;
+  text-align: center;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: #2d211f6b;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.overlay.open {
+  display: flex;
+  opacity: 1;
+}
+
+.letter-overlay {
+  z-index: 8;
+  background: #35282588;
+}
+
+.dialog {
+  position: relative;
+  width: min(100%, 460px);
+  max-height: 84dvh;
+  overflow: auto;
+  padding: 27px 22px 22px;
+  border: 1px solid #ead8cc;
+  border-radius: 26px;
+  background: var(--paper);
+  box-shadow: 0 22px 70px #2a1b1740;
+  animation: pop 240ms ease-out;
+}
+
+.close-button {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #f5e6df;
+  cursor: pointer;
+  font-size: 1.35rem;
+  transition: transform 200ms;
+}
+
+.close-button:hover {
+  transform: rotate(90deg);
+}
+
+.dialog-eyebrow {
+  margin: 0 45px 8px 0;
+}
+
+.dialog h2 {
+  margin: 0 44px 8px 0;
+  font-size: 1.8rem;
+}
+
+.dialog-intro {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.envelope {
+  width: 100%;
+  margin-bottom: 9px;
+  padding: 15px;
+  border: 0;
+  border-radius: 15px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms;
+}
+
+.envelope:hover,
+.scratch-again:hover {
+  transform: translateY(-2px);
+}
+
+.envelope:nth-of-type(1) {
+  background: #f8e6dc;
+}
+
+.envelope:nth-of-type(2) {
+  background: #f5ebcf;
+}
+
+.envelope:nth-of-type(3) {
+  background: #e8eee2;
+}
+
+.envelope strong,
+.envelope small {
+  display: block;
+}
+
+.envelope strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.envelope small {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.back-button {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  color: #a16d67;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.letter-dialog {
+  width: min(100%, 390px);
+  padding: 32px 24px 24px;
+  background: #fffaf4;
+  text-align: center;
+}
+
+.letter-seal {
+  margin: 4px;
+  font-size: 2.2rem;
+}
+
+.letter-dialog .dialog-eyebrow,
+.letter-dialog h2 {
+  margin-right: 0;
+}
+
+.letter-message {
+  padding: 14px 8px 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.scratch-card {
+  position: relative;
+  display: grid;
+  min-height: 220px;
+  margin: 18px 0 12px;
+  overflow: hidden;
+  padding: 22px;
+  place-items: center;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff1e7, #f8e1df);
+  text-align: center;
+}
+
+.scratch-message {
+  max-width: 280px;
+}
+
+.scratch-message .big {
+  font-size: 2rem;
+}
+
+.scratch-message strong {
+  display: block;
+  margin: 8px 0;
+  font: 1.3rem Georgia, "Times New Roman", serif;
+}
+
+.scratch-message p {
+  margin: 0;
+  color: #795d55;
+  font: 1rem/1.55 Georgia, "Times New Roman", serif;
+}
+
+.scratch-canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  inset: 0;
+  touch-action: none;
+  transition: opacity 550ms;
+}
+
+.scratch-canvas.cleared {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.scratch-hint {
+  margin: 6px 0 12px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.scratch-again {
+  display: block;
+  margin: auto;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 99px;
+  color: #805f56;
+  background: #f5e6df;
+  cursor: pointer;
+  transition: transform 160ms;
+}
+
+.poem-text {
+  padding: 18px;
+  border-radius: 18px;
+  background: #f8eee8;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.85;
+  text-align: center;
+}
+
+button:focus-visible {
+  outline: 3px solid #c78078;
+  outline-offset: 3px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-5px) rotate(-5deg); }
+}
+
+@media (max-width: 420px) {
+  body { padding: 18px 13px 28px; }
+  .hero { padding-top: 21px; }
+  .menu-card { padding: 13px 14px; }
+  .dialog { max-height: 88dvh; padding: 25px 17px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

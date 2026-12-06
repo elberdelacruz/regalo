@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f3">
+  <title>Un regalito para Ti</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="page">
+    <p class="eyebrow">♡ Un regalito hecho por mí ♡</p>
+
+    <header class="hero">
+      <div class="hero-heart" aria-hidden="true">♡</div>
+      <h1>Hola, Chetes</h1>
+      <p>Te hice algo espero te guste.</p>
+    </header>
+
+    <p class="menu-hint">Elige por dónde empezar 🌀</p>
+
+    <nav class="menu" aria-label="Secciones del regalo">
+      <button class="menu-card letter-card" type="button" data-open="carta">
+        <span class="card-icon" aria-hidden="true">💌</span>
+        <span class="card-copy">
+          <span class="card-title">Una carta para ti</span>
+          <span class="card-description">Tres sobres con cositas que quería decirte</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-card scratch-card-link" type="button" data-open="raspa">
+        <span class="card-icon" aria-hidden="true">🎟️</span>
+        <span class="card-copy">
+          <span class="card-title">Raspa la sorpresa</span>
+          <span class="card-description">Descubre lo que está escondido</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <button class="menu-card poem-card-link" type="button" data-open="poema">
+        <span class="card-icon" aria-hidden="true">❤️</span>
+        <span class="card-copy">
+          <span class="card-title">Un poemita</span>
+          <span class="card-description">Unas líneas escritas pensando en ti</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">›</span>
+      </button>
+    </nav>
+
+    <footer>♡ Hecho con cariño, para ti ♡</footer>
+  </main>
+
+  <div class="overlay" id="sectionOverlay" aria-hidden="true">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="sectionTitle">
+      <button class="close-button" id="closeSection" type="button" aria-label="Cerrar ventana">×</button>
+      <div id="sectionContent"></div>
+      <button class="back-button" id="backToHome" type="button">← Volver a la portada</button>
+    </section>
+  </div>
+
+  <div class="overlay letter-overlay" id="letterOverlay" aria-hidden="true">
+    <section class="dialog letter-dialog" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <button class="close-button" id="closeLetter" type="button" aria-label="Cerrar cartita">×</button>
+      <div class="letter-seal" aria-hidden="true">💌</div>
+      <p class="dialog-eyebrow">Una cartita para ti</p>
+      <h2 id="letterTitle">Chetes ♡</h2>
+      <p class="letter-message" id="letterMessage"></p>
+    </section>
+  </div>
+</body>
+
+</html>
